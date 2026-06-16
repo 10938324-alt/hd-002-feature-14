@@ -1,0 +1,117 @@
+import { computed, ref, watch } from 'vue';
+import { resetSkills as resetStoredSkills, loadSkills, saveSkills } from '../services/storageService';
+import { getRankingScore } from '../utils/skillMetrics';
+
+const emptyFilters = {
+  category: '全部',
+  area: '全部',
+};
+
+export function useSkillMarket() {
+  const skills = ref(loadSkills());
+  const selectedSkillId = ref(skills.value[0]?.id || '');
+  const filters = ref({ ...emptyFilters });
+
+  watch(
+    skills,
+    (nextSkills) => {
+      saveSkills(nextSkills);
+      if (nextSkills.length && !nextSkills.some((skill) => skill.id === selectedSkillId.value)) {
+        selectedSkillId.value = nextSkills[0].id;
+      }
+    },
+    { deep: true }
+  );
+
+  const filteredSkills = computed(() => {
+    return skills.value.filter((skill) => {
+      const matchesCategory = filters.value.category === '全部' || skill.category === filters.value.category;
+      const matchesArea = filters.value.area === '全部' || skill.area === filters.value.area;
+      return matchesCategory && matchesArea;
+    });
+  });
+
+  const selectedSkill = computed(() => {
+    return skills.value.find((skill) => skill.id === selectedSkillId.value) || filteredSkills.value[0] || null;
+  });
+
+  const rankings = computed(() => {
+    return [...skills.value].sort((first, second) => getRankingScore(second) - getRankingScore(first));
+  });
+
+  const marketStats = computed(() => {
+    const completed = skills.value.reduce((sum, skill) => sum + skill.completedCount, 0);
+    const open = skills.value.filter((skill) => skill.status === 'open').length;
+    const reviews = skills.value.reduce((sum, skill) => sum + skill.reviews.length, 0);
+    return { total: skills.value.length, completed, open, reviews };
+  });
+
+  function selectSkill(skillId) {
+    selectedSkillId.value = skillId;
+  }
+
+  function createSkill(payload) {
+    const skill = {
+      ...payload,
+      id: `skill-${Date.now()}`,
+      status: 'open',
+      completedCount: 0,
+      reviews: [],
+      createdAt: new Date().toISOString(),
+    };
+
+    skills.value = [skill, ...skills.value];
+    selectedSkillId.value = skill.id;
+  }
+
+  function updateStatus(skillId, status) {
+    skills.value = skills.value.map((skill) => {
+      if (skill.id !== skillId) return skill;
+      const completedIncrement = status === 'completed' && skill.status !== 'completed' ? 1 : 0;
+      return { ...skill, status, completedCount: skill.completedCount + completedIncrement };
+    });
+  }
+
+  function addReview(skillId, review) {
+    skills.value = skills.value.map((skill) => {
+      if (skill.id !== skillId) return skill;
+      return {
+        ...skill,
+        reviews: [
+          {
+            ...review,
+            id: `review-${Date.now()}`,
+            createdAt: new Date().toISOString().slice(0, 10),
+          },
+          ...skill.reviews,
+        ],
+      };
+    });
+  }
+
+  function resetFilters() {
+    filters.value = { ...emptyFilters };
+  }
+
+  function resetSkills() {
+    skills.value = resetStoredSkills();
+    selectedSkillId.value = skills.value[0]?.id || '';
+    resetFilters();
+  }
+
+  return {
+    filters,
+    filteredSkills,
+    marketStats,
+    rankings,
+    selectedSkill,
+    selectedSkillId,
+    skills,
+    addReview,
+    createSkill,
+    resetFilters,
+    resetSkills,
+    selectSkill,
+    updateStatus,
+  };
+}

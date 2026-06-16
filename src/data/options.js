@@ -1,0 +1,102 @@
+export const skillCategories = ['教育', '技术', '艺术', '生活', '体育'];
+
+export const areas = ['东城区', '西城区', '南城区', '北城区', '中心社区', '线上'];
+
+export const statusOptions = [
+  { value: 'open', label: '开放中' },
+  { value: 'matched', label: '已匹配' },
+  { value: 'completed', label: '已完成' },
+];
+
+export const initialSkills = [
+  {
+    id: 'skill-english-mentor',
+    ownerName: '林知夏',
+    title: '英语口语陪练',
+    category: '教育',
+    description: '适合准备面试、旅行或日常对话的人，每次 45 分钟，可交换摄影入门或烘焙技巧。',
+    wantedSkill: '摄影入门或烘焙',
+    schedule: '周二、周四 19:00-21:00',
+    area: '中心社区',
+    contact: 'linzx@example.com',
+    status: 'open',
+    completedCount: 12,
+    reviews: [
+      { id: 'review-1', rating: 5, text: '很耐心，纠音细致，练习节奏舒服。', author: '阿宁', createdAt: '2026-05-18' },
+      { id: 'review-2', rating: 5, text: '准备英文自我介绍很有帮助。', author: '许晨', createdAt: '2026-05-29' },
+    ],
+    createdAt: '2026-05-10T10:20:00.000Z',
+  },
+  {
+    id: 'skill-laptop-fix',
+    ownerName: '周扬',
+    title: '电脑系统与网络排障',
+    category: '技术',
+    description: '可处理常见系统卡顿、软件安装、路由器配置和数据备份问题，希望交换健身指导。',
+    wantedSkill: '健身指导',
+    schedule: '周末 10:00-17:00',
+    area: '东城区',
+    contact: '微信 zhou-fix-88',
+    status: 'matched',
+    completedCount: 19,
+    reviews: [
+      { id: 'review-3', rating: 5, text: '帮我恢复了备份，还讲清楚了注意事项。', author: '小韩', createdAt: '2026-04-20' },
+      { id: 'review-4', rating: 4, text: '处理很快，时间约得稍微紧。', author: 'Mia', createdAt: '2026-06-01' },
+    ],
+    createdAt: '2026-04-05T08:00:00.000Z',
+  },
+  {
+    id: 'skill-bakery',
+    ownerName: '陈麦',
+    title: '家庭烘焙基础',
+    category: '生活',
+    description: '从戚风蛋糕、曲奇到面包发酵，适合零基础。可交换手工艺、吉他或拍照。',
+    wantedSkill: '手工艺、吉他或摄影',
+    schedule: '周三下午、周六上午',
+    area: '西城区',
+    contact: '电话 138-0000-2468',
+    status: 'completed',
+    completedCount: 27,
+    reviews: [
+      { id: 'review-5', rating: 5, text: '配方讲得很清楚，回家一次成功。', author: 'Grace', createdAt: '2026-05-11' },
+      { id: 'review-6', rating: 5, text: '材料准备充分，过程安排很有条理。', author: '阿凯', createdAt: '2026-05-26' },
+      { id: 'review-7', rating: 4, text: '很实用，希望下次能多留一点练习时间。', author: '宁宁', createdAt: '2026-06-04' },
+    ],
+    createdAt: '2026-03-16T12:30:00.000Z',
+  },
+  {
+    id: 'skill-camera',
+    ownerName: '叶青',
+    title: '社区人像摄影',
+    category: '艺术',
+    description: '讲解自然光、构图和手机后期，可带你完成一组社区街拍。希望交换乐器教学。',
+    wantedSkill: '尤克里里或键盘入门',
+    schedule: '周日 15:00-18:00',
+    area: '南城区',
+    contact: 'yeqing.photo@example.com',
+    status: 'open',
+    completedCount: 8,
+    reviews: [
+      { id: 'review-8', rating: 5, text: '终于知道怎么找光线和背景了。', author: '白露', createdAt: '2026-06-02' },
+    ],
+    createdAt: '2026-05-30T09:10:00.000Z',
+  },
+  {
+    id: 'skill-fitness',
+    ownerName: '唐屿',
+    title: '新手力量训练指导',
+    category: '体育',
+    description: '提供动作评估、基础训练计划和居家练习建议，希望交换电脑维修或英语口语。',
+    wantedSkill: '电脑维修或英语口语',
+    schedule: '工作日 18:30 后',
+    area: '北城区',
+    contact: '微信 tang-fit',
+    status: 'open',
+    completedCount: 15,
+    reviews: [
+      { id: 'review-9', rating: 5, text: '动作纠正非常专业，计划能坚持。', author: 'Leo', createdAt: '2026-05-02' },
+      { id: 'review-10', rating: 4, text: '建议明确，训练强度稍高。', author: '安安', createdAt: '2026-05-22' },
+    ],
+    createdAt: '2026-04-22T14:00:00.000Z',
+  },
+];
