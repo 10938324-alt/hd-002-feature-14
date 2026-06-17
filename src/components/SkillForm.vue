@@ -1,6 +1,13 @@
 <script setup>
-import { reactive } from 'vue';
-import { areas, skillCategories } from '../data/options';
+import { reactive, watch } from 'vue';
+import { areas, skillCategories, contactVisibilityOptions, VISIBILITY_PUBLIC } from '../data/options';
+
+const props = defineProps({
+  currentUser: {
+    type: String,
+    default: '',
+  },
+});
 
 const emit = defineEmits(['submit-skill']);
 
@@ -13,10 +20,20 @@ const form = reactive({
   schedule: '',
   area: areas[0],
   contact: '',
+  contactVisibility: VISIBILITY_PUBLIC,
 });
 
+watch(
+  () => props.currentUser,
+  (user) => {
+    if (user && !form.ownerName) {
+      form.ownerName = user;
+    }
+  },
+  { immediate: true }
+);
+
 function resetForm() {
-  form.ownerName = '';
   form.title = '';
   form.category = skillCategories[0];
   form.description = '';
@@ -24,6 +41,7 @@ function resetForm() {
   form.schedule = '';
   form.area = areas[0];
   form.contact = '';
+  form.contactVisibility = VISIBILITY_PUBLIC;
 }
 
 function submitForm() {
@@ -81,10 +99,18 @@ function submitForm() {
         </label>
       </div>
 
-      <label>
-        联系方式
-        <input v-model.trim="form.contact" required maxlength="40" placeholder="微信、电话或邮箱" />
-      </label>
+      <div class="field-pair">
+        <label>
+          联系方式
+          <input v-model.trim="form.contact" required maxlength="40" placeholder="微信、电话或邮箱" />
+        </label>
+        <label>
+          联系方式可见性
+          <select v-model="form.contactVisibility" required>
+            <option v-for="option in contactVisibilityOptions" :key="option.value" :value="option.value">{{ option.label }}</option>
+          </select>
+        </label>
+      </div>
 
       <button class="primary-button" type="submit">发布技能</button>
     </form>

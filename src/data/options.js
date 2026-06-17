@@ -8,6 +8,16 @@ export const statusOptions = [
   { value: 'completed', label: '已完成' },
 ];
 
+export const contactVisibilityOptions = [
+  { value: 'public', label: '公开显示' },
+  { value: 'matched', label: '匹配后可见' },
+  { value: 'completed', label: '完成后可见' },
+];
+
+export const VISIBILITY_PUBLIC = 'public';
+export const VISIBILITY_MATCHED = 'matched';
+export const VISIBILITY_COMPLETED = 'completed';
+
 export const initialSkills = [
   {
     id: 'skill-english-mentor',
@@ -19,6 +29,7 @@ export const initialSkills = [
     schedule: '周二、周四 19:00-21:00',
     area: '中心社区',
     contact: 'linzx@example.com',
+    contactVisibility: 'public',
     status: 'open',
     completedCount: 12,
     reviews: [
@@ -37,6 +48,7 @@ export const initialSkills = [
     schedule: '周末 10:00-17:00',
     area: '东城区',
     contact: '微信 zhou-fix-88',
+    contactVisibility: 'matched',
     status: 'matched',
     completedCount: 19,
     reviews: [
@@ -55,6 +67,7 @@ export const initialSkills = [
     schedule: '周三下午、周六上午',
     area: '西城区',
     contact: '电话 138-0000-2468',
+    contactVisibility: 'completed',
     status: 'completed',
     completedCount: 27,
     reviews: [
@@ -74,6 +87,7 @@ export const initialSkills = [
     schedule: '周日 15:00-18:00',
     area: '南城区',
     contact: 'yeqing.photo@example.com',
+    contactVisibility: 'public',
     status: 'open',
     completedCount: 8,
     reviews: [
@@ -91,6 +105,7 @@ export const initialSkills = [
     schedule: '工作日 18:30 后',
     area: '北城区',
     contact: '微信 tang-fit',
+    contactVisibility: 'public',
     status: 'open',
     completedCount: 15,
     reviews: [

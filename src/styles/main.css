@@ -452,6 +452,37 @@ textarea:focus {
   color: #66756c;
 }
 
+.visibility-tag {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #e4eee5;
+  color: #385846;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.owner-badge {
+  margin-left: 4px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #fff2d7;
+  color: #8a5a00;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.contact-hidden {
+  color: #8a5a00;
+  font-style: italic;
+  background: #fff8e6;
+  padding: 6px 10px;
+  border-radius: 6px;
+  display: inline-block;
+}
+
 @media (max-width: 1180px) {
   .workspace,
   .content-grid {

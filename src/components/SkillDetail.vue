@@ -1,12 +1,28 @@
 <script setup>
-import { computed, reactive } from 'vue';
-import { statusOptions } from '../data/options';
+import { computed, reactive, watch } from 'vue';
+import { statusOptions, contactVisibilityOptions } from '../data/options';
 import { getAverageRating, getPositiveRate, getReputationScore, getStatusLabel } from '../utils/skillMetrics';
 
 const props = defineProps({
   skill: {
     type: Object,
     default: null,
+  },
+  currentUser: {
+    type: String,
+    default: '',
+  },
+  visibleContact: {
+    type: String,
+    default: '',
+  },
+  isContactHidden: {
+    type: Boolean,
+    default: false,
+  },
+  isOwner: {
+    type: Boolean,
+    default: false,
   },
 });
 
@@ -18,9 +34,25 @@ const reviewForm = reactive({
   text: '',
 });
 
+watch(
+  () => props.currentUser,
+  (user) => {
+    if (user && !reviewForm.author) {
+      reviewForm.author = user;
+    }
+  },
+  { immediate: true }
+);
+
 const averageRating = computed(() => (props.skill ? getAverageRating(props.skill.reviews) : 0));
 const positiveRate = computed(() => (props.skill ? getPositiveRate(props.skill.reviews) : 0));
 const reputation = computed(() => (props.skill ? getReputationScore(props.skill) : 0));
+
+const visibilityLabel = computed(() => {
+  if (!props.skill) return '';
+  const option = contactVisibilityOptions.find((o) => o.value === props.skill.contactVisibility);
+  return option ? option.label : '公开显示';
+});
 
 function submitReview() {
   if (!props.skill) return;
@@ -40,7 +72,10 @@ function submitReview() {
         <div>
           <p class="eyebrow">{{ skill.category }} · {{ skill.area }}</p>
           <h2>{{ skill.title }}</h2>
-          <p class="muted">发布人：{{ skill.ownerName }}</p>
+          <p class="muted">
+            发布人：{{ skill.ownerName }}
+            <span v-if="isOwner" class="owner-badge">（我发布的）</span>
+          </p>
         </div>
         <span class="status-chip large" :class="skill.status">{{ getStatusLabel(skill.status, statusOptions) }}</span>
       </div>
@@ -66,8 +101,11 @@ function submitReview() {
           <dd>{{ skill.schedule }}</dd>
         </div>
         <div>
-          <dt>联系方式</dt>
-          <dd>{{ skill.contact }}</dd>
+          <dt>
+            联系方式
+            <span class="visibility-tag">{{ visibilityLabel }}</span>
+          </dt>
+          <dd :class="{ 'contact-hidden': isContactHidden }">{{ visibleContact }}</dd>
         </div>
       </dl>
 

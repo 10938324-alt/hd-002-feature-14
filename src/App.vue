@@ -1,4 +1,5 @@
 <script setup>
+import { computed } from 'vue';
 import Leaderboard from './components/Leaderboard.vue';
 import MarketHeader from './components/MarketHeader.vue';
 import SkillDetail from './components/SkillDetail.vue';
@@ -14,13 +15,21 @@ const {
   rankings,
   selectedSkill,
   selectedSkillId,
+  currentUser,
   addReview,
   createSkill,
+  getVisibleContact,
+  isContactHidden,
+  isSkillOwner,
   resetFilters,
   resetSkills,
   selectSkill,
   updateStatus,
 } = useSkillMarket();
+
+const visibleContact = computed(() => getVisibleContact(selectedSkill.value));
+const contactIsHidden = computed(() => isContactHidden(selectedSkill.value));
+const isOwner = computed(() => isSkillOwner(selectedSkill.value));
 </script>
 
 <template>
@@ -29,7 +38,7 @@ const {
 
     <section class="workspace">
       <aside class="sidebar">
-        <SkillForm @submit-skill="createSkill" />
+        <SkillForm :current-user="currentUser" @submit-skill="createSkill" />
         <Leaderboard :rankings="rankings" />
       </aside>
 
@@ -37,7 +46,15 @@ const {
         <SkillFilters v-model:filters="filters" @reset="resetFilters" />
         <div class="content-grid">
           <SkillList :skills="filteredSkills" :selected-id="selectedSkillId" @select-skill="selectSkill" />
-          <SkillDetail :skill="selectedSkill" @update-status="updateStatus" @add-review="addReview" />
+          <SkillDetail
+            :skill="selectedSkill"
+            :current-user="currentUser"
+            :visible-contact="visibleContact"
+            :is-contact-hidden="contactIsHidden"
+            :is-owner="isOwner"
+            @update-status="updateStatus"
+            @add-review="addReview"
+          />
         </div>
       </section>
     </section>
