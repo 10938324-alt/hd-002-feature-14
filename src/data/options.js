@@ -30,6 +30,7 @@ export const initialSkills = [
     area: '中心社区',
     contact: 'linzx@example.com',
     contactVisibility: 'public',
+    matchedUserName: '',
     status: 'open',
     completedCount: 12,
     reviews: [
@@ -49,6 +50,7 @@ export const initialSkills = [
     area: '东城区',
     contact: '微信 zhou-fix-88',
     contactVisibility: 'matched',
+    matchedUserName: '小韩',
     status: 'matched',
     completedCount: 19,
     reviews: [
@@ -68,6 +70,7 @@ export const initialSkills = [
     area: '西城区',
     contact: '电话 138-0000-2468',
     contactVisibility: 'completed',
+    matchedUserName: 'Grace',
     status: 'completed',
     completedCount: 27,
     reviews: [
@@ -88,6 +91,7 @@ export const initialSkills = [
     area: '南城区',
     contact: 'yeqing.photo@example.com',
     contactVisibility: 'public',
+    matchedUserName: '',
     status: 'open',
     completedCount: 8,
     reviews: [
@@ -106,6 +110,7 @@ export const initialSkills = [
     area: '北城区',
     contact: '微信 tang-fit',
     contactVisibility: 'public',
+    matchedUserName: '',
     status: 'open',
     completedCount: 15,
     reviews: [

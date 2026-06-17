@@ -24,6 +24,10 @@ const props = defineProps({
     type: Boolean,
     default: false,
   },
+  isMatchedUser: {
+    type: Boolean,
+    default: false,
+  },
 });
 
 const emit = defineEmits(['update-status', 'add-review']);
@@ -75,6 +79,10 @@ function submitReview() {
           <p class="muted">
             发布人：{{ skill.ownerName }}
             <span v-if="isOwner" class="owner-badge">（我发布的）</span>
+          </p>
+          <p v-if="skill.matchedUserName" class="muted">
+            匹配人：{{ skill.matchedUserName }}
+            <span v-if="isMatchedUser" class="owner-badge">（我）</span>
           </p>
         </div>
         <span class="status-chip large" :class="skill.status">{{ getStatusLabel(skill.status, statusOptions) }}</span>

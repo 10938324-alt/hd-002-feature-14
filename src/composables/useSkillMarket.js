@@ -63,30 +63,43 @@ export function useSkillMarket() {
     return skill.ownerName === currentUser.value;
   }
 
+  function isSkillMatchedUser(skill) {
+    if (!skill || !currentUser.value) return false;
+    return skill.matchedUserName === currentUser.value;
+  }
+
+  function canViewContact(skill) {
+    if (!skill) return false;
+    if (isSkillOwner(skill)) return true;
+
+    const visibility = skill.contactVisibility || VISIBILITY_PUBLIC;
+    if (visibility === VISIBILITY_PUBLIC) return true;
+
+    if (visibility === VISIBILITY_MATCHED) {
+      return isSkillMatchedUser(skill) && (skill.status === 'matched' || skill.status === 'completed');
+    }
+
+    if (visibility === VISIBILITY_COMPLETED) {
+      return isSkillMatchedUser(skill) && skill.status === 'completed';
+    }
+
+    return true;
+  }
+
   function getVisibleContact(skill) {
     if (!skill) return '';
 
-    if (isSkillOwner(skill)) {
+    if (canViewContact(skill)) {
       return skill.contact;
     }
 
     const visibility = skill.contactVisibility || VISIBILITY_PUBLIC;
 
-    if (visibility === VISIBILITY_PUBLIC) {
-      return skill.contact;
-    }
-
     if (visibility === VISIBILITY_MATCHED) {
-      if (skill.status === 'matched' || skill.status === 'completed') {
-        return skill.contact;
-      }
       return '双方匹配后可查看联系方式';
     }
 
     if (visibility === VISIBILITY_COMPLETED) {
-      if (skill.status === 'completed') {
-        return skill.contact;
-      }
       return '交换完成后可查看联系方式';
     }
 
@@ -95,17 +108,7 @@ export function useSkillMarket() {
 
   function isContactHidden(skill) {
     if (!skill) return false;
-    if (isSkillOwner(skill)) return false;
-
-    const visibility = skill.contactVisibility || VISIBILITY_PUBLIC;
-    if (visibility === VISIBILITY_PUBLIC) return false;
-    if (visibility === VISIBILITY_MATCHED) {
-      return skill.status !== 'matched' && skill.status !== 'completed';
-    }
-    if (visibility === VISIBILITY_COMPLETED) {
-      return skill.status !== 'completed';
-    }
-    return false;
+    return !canViewContact(skill);
   }
 
   function selectSkill(skillId) {
@@ -120,6 +123,7 @@ export function useSkillMarket() {
     const skill = {
       ...payload,
       contactVisibility: payload.contactVisibility || VISIBILITY_PUBLIC,
+      matchedUserName: '',
       id: `skill-${Date.now()}`,
       status: 'open',
       completedCount: 0,
@@ -135,7 +139,25 @@ export function useSkillMarket() {
     skills.value = skills.value.map((skill) => {
       if (skill.id !== skillId) return skill;
       const completedIncrement = status === 'completed' && skill.status !== 'completed' ? 1 : 0;
-      return { ...skill, status, completedCount: skill.completedCount + completedIncrement };
+      let nextMatchedUserName = skill.matchedUserName;
+      if (
+        status === 'matched' &&
+        skill.status !== 'matched' &&
+        currentUser.value &&
+        currentUser.value !== skill.ownerName &&
+        !skill.matchedUserName
+      ) {
+        nextMatchedUserName = currentUser.value;
+      }
+      if (status === 'open') {
+        nextMatchedUserName = '';
+      }
+      return {
+        ...skill,
+        status,
+        matchedUserName: nextMatchedUserName,
+        completedCount: skill.completedCount + completedIncrement,
+      };
     });
   }
 
@@ -179,6 +201,7 @@ export function useSkillMarket() {
     createSkill,
     getVisibleContact,
     isContactHidden,
+    isSkillMatchedUser,
     isSkillOwner,
     resetFilters,
     resetSkills,

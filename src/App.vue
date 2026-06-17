@@ -20,6 +20,7 @@ const {
   createSkill,
   getVisibleContact,
   isContactHidden,
+  isSkillMatchedUser,
   isSkillOwner,
   resetFilters,
   resetSkills,
@@ -30,6 +31,7 @@ const {
 const visibleContact = computed(() => getVisibleContact(selectedSkill.value));
 const contactIsHidden = computed(() => isContactHidden(selectedSkill.value));
 const isOwner = computed(() => isSkillOwner(selectedSkill.value));
+const isMatchedUser = computed(() => isSkillMatchedUser(selectedSkill.value));
 </script>
 
 <template>
@@ -52,6 +54,7 @@ const isOwner = computed(() => isSkillOwner(selectedSkill.value));
             :visible-contact="visibleContact"
             :is-contact-hidden="contactIsHidden"
             :is-owner="isOwner"
+            :is-matched-user="isMatchedUser"
             @update-status="updateStatus"
             @add-review="addReview"
           />
